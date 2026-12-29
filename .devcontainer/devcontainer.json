@@ -1,7 +1,7 @@
 {
   "name": "AI Engineering Roadmap",
 
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
 
   "features": {
     "ghcr.io/devcontainers/features/python:1": {

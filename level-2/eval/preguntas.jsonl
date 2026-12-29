@@ -1,0 +1,10 @@
+{"pregunta": "¿Que es una API REST?", "esperado": "http"}
+{"pregunta": "¿Cual es la ventaja del RAG?", "esperado": "entrenamiento"}
+{"pregunta": "¿Donde tiene su sede Z2H Academy?", "esperado": "buenos aires"}
+{"pregunta": "¿En que año fue fundada Z2H Academy?", "esperado": "2024"}
+{"pregunta": "¿Que es un embedding?", "esperado": "vector"}
+{"pregunta": "¿Que es la ventana de contexto?", "esperado": "tokens"}
+{"pregunta": "¿Que incluye el prompt engineering?", "esperado": "rol"}
+{"pregunta": "¿Cual es la capital de Francia?", "esperado": null}
+{"pregunta": "¿Cuanto cuesta un curso de Z2H Academy?", "esperado": null}
+{"pregunta": "¿Como se cocina un risotto?", "esperado": null}

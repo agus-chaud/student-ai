@@ -134,3 +134,25 @@
 - El margen es chico: lo respondible llega a 0.99 y lo ajeno empieza en 1.13.
 - Una pregunta del tema pero sin dato ("¿cuánto cuesta un curso?") pasa el filtro y depende del prompt.
 - El evaluador da por buena una abstención aunque venga con texto de más.
+
+## Cierre de la sesión (2026-12-29)
+
+| Nivel | Estado |
+|---|---|
+| 0 Fundamentos | Camino central corrido |
+| 1 LLM Engineering | Camino central corrido y profundizado |
+| 2 Deployment | Camino central, profundizado y 5 mejoras; falta CI/CD y costos |
+| 3 Agentes | Camino central corrido y profundizado |
+| 4 Model Ops | Sin empezar (hay plan: bench_inference y bench_paths) |
+| 5 Infra y producción | Sin empezar |
+
+Ningún nivel quedó completo: en todos hay labs pendientes, listados arriba.
+
+**5 temas para profundizar primero**
+1. Evaluación de RAG: validar el umbral con preguntas nuevas.
+2. Chunking y embeddings en español: probar un modelo multilingüe (level-1, section-11 y 13).
+3. CI/CD que construya y pruebe la imagen (level-2, section-8).
+4. Agentes: usar la memoria al responder y avisar de verdad al derivar (level-3).
+5. Cuándo conviene fine-tuning frente a RAG (level-4).
+
+**Para retomar:** rama `lab/ai-engineering` del fork `student-ai`; el Codespace queda detenido, no borrado.

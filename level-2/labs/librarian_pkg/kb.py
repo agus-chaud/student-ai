@@ -1,34 +1,30 @@
 # level-2/labs/librarian_pkg/kb.py
 """Carga e indexa la base de conocimiento en ChromaDB."""
 
+import os
+
 import chromadb
 
-RUTA_KB = "data/knowledge_base.md"
+# La base vive fuera del volumen de datos: asi un cambio llega al contenedor.
+RUTA_KB = os.getenv("KB_PATH", "kb/knowledge_base.md")
 RUTA_COLECCION = "data/chroma_db"
 NOMBRE_COLECCION = "conocimiento"
 
 
 def _leer_parrafos(archivo: str) -> tuple[list[str], list[str]]:
-    """Divide el archivo en parrafos y asigna a cada uno la fuente (titulo)."""
+    """Un parrafo por seccion, con su titulo unido al texto (DEC-002)."""
     with open(archivo, encoding="utf-8") as f:
         contenido = f.read()
 
-    bloques = contenido.split("\n\n")
     parrafos = []
     fuentes = []
-    titulo_actual = "Introduccion"
-
-    for bloque in bloques:
-        bloque = bloque.strip()
-        if not bloque:
-            continue
-        if bloque.startswith("## "):
-            titulo_actual = bloque.replace("## ", "").strip()
-            continue
-        if bloque.startswith("# "):
-            continue
-        parrafos.append(bloque)
-        fuentes.append(titulo_actual)
+    # Lo que esta antes del primer "## " es la introduccion del archivo, no conocimiento.
+    for seccion in ("\n" + contenido).split("\n## ")[1:]:
+        titulo, _, cuerpo = seccion.partition("\n")
+        bloques = [b.strip() for b in cuerpo.split("\n\n") if b.strip()]
+        if bloques:
+            fuentes.append(titulo.strip())
+            parrafos.append("\n".join([titulo.strip(), *bloques]))
 
     return parrafos, fuentes
 

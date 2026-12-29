@@ -24,7 +24,7 @@ COPY --from=deps /usr/local/bin /usr/local/bin
 
 # Copia el codigo de la app
 COPY ./labs /code/labs
-COPY ./data /code/data
+COPY ./kb /code/kb
 
 # Expone el puerto del servidor
 EXPOSE 80
